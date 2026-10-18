@@ -1,6 +1,6 @@
 ---
 title: "購入ガイド"
-date: 2026-08-10T00:00:00+09:00
+date: 2026-10-18T00:00:00+09:00
 categories:
   - product
 tags:
@@ -46,33 +46,47 @@ weight: 10
 
 『ロックマンエグゼ アドバンスドコレクション』と『流星のロックマン パーフェクトコレクション』がセットになったダウンロード専用バンドルパックです。
 
-- **配信日**: 2026年6月26日（金）配信開始
+- **配信日**: 2026年6月26日（金）配信開始（※PS5 / PS4版は2026年7月1日配信開始）
+- **希望小売価格**: **7,990円（税込）**
 - **形態**: ダウンロード専用バンドル
 - **対応ストア**: Nintendo eShop / PlayStation Store / Steam
-- **内容**: 両シリーズの収録タイトル（全17作品）をまとめて楽しむことができるお得なセットパック。
+- **内容**: 両シリーズの収録タイトル（『流星のロックマン』計7作品＋『ロックマンエグゼ』計10作品の全17作品）をまとめて楽しむことができるお得なセットパック。
+- **各ストア購入ページ**:
+  - [Nintendo eShop（マイニンテンドーストア）](https://store-jp.nintendo.com/item/software/D70070000036221)
+  - [PlayStation Store (PS5/PS4)](https://store.playstation.com/ja-jp/product/JP0102-PPSA32239_00-MMBNLCMMSFLCBUND)
+  - [Steam ストアページ](https://store.steampowered.com/sub/1610889/)
 
 ---
 
-## 3. DLC（ダウンロードコンテンツ）
+## 3. DLC（ダウンロードコンテンツ）＆サウンドトラック
 
 ### 有料DLC
 * **「待ち受けキャラクター[響ミソラ・白金ルナ]パック」**
-  * **価格**: 300円（税込）
-  * **内容**: メニュー画面の背景・待ち受けキャラクターに「響ミソラ」と「白金ルナ」の3Dモデルを追加。
+  * **価格**: 300円（税込）（2026年3月27日配信開始）
+  * **内容**: メニュー画面の背景・待ち受けキャラクターに「響ミソラ」と「白金ルナ」の3Dモデルを追加。ここだけでしか見られない専用リアクションや会話も楽しめます。
+* **「待ち受けキャラクター[星河スバル・ウォーロック]パック」（旧・早期購入特典）**
+  * **価格**: 400円（税込）（**2026年6月26日より一般有料販売開始**）
+  * **内容**: 当初はパッケージ版早期購入特典・ダウンロード版予約/早期購入特典として提供されていたコンテンツが、2026年6月26日より有料DLCとして各ストアで一般販売開始されました。待ち受けキャラクター2種（「星河スバル（私服）」「ウォーロック」）と新規アレンジBGM 4曲が入手可能です。
 
 ### 無料DLC
-* **無料DLC「エグゼBGM追加パック」**
+* **無料DLC「エグゼBGM追加パック」（公式名称：「ロックマンエグゼ BGM追加」）**
   * **価格**: **無料**（2026年4月23日配信開始）
-  * **内容**: 『ロックマンエグゼ』シリーズのBGM全43曲が追加され、ゲームプレイ中やバトル中のBGMとして設定可能。
+  * **内容**: 『ロックマンエグゼ』シリーズ8作品（『エグゼ1』〜『6』、『4.5』、『5DS ツインリーダーズ』）のバトル関連・フィールドBGM**全43曲**が追加され、ギャラリーでの視聴およびゲームプレイ中・バトル中のBGMとして設定可能（※アレンジバージョンへの切り替えは非対応）。
 
-### 早期購入特典（※受け取り期間終了）
+### 早期購入特典（※無料特典期間は終了・現在は有料DLCとして販売中）
 * **アレンジBGM 4曲**:
-  1. 孤独 -Summer Shade Version-
-  2. Cosmo Wave -Brilliant Expanse Version-
-  3. 孤高のメロディ -Howling Void Version-
-  4. きらめく部屋 -School Days Version-
+  1. Loneliness – Summer Shade Version
+  2. コスモウェーブ – Brilliant Expanse Version
+  3. 孤高の旋律 – Howling Void Version
+  4. 明るい室内 – School Days Version
 * **待ち受けキャラクター 2種**: 星河スバル（私服）、ウォーロック
-* ※早期購入特典の配布適用期間は終了しています。
+* ※早期購入特典としての無償配布適用期間は終了していますが、2026年6月26日より有料DLC「待ち受けキャラクター[星河スバル・ウォーロック]パック」として各ストアで購入可能です。
+
+### オリジナルサウンドトラック（デジタル配信）
+* **『流星のロックマン パーフェクトコレクション オリジナルサウンドトラック』**
+  * **配信開始日**: 2026年6月26日（金）
+  * **収録内容**: 本作のリアレンジ楽曲『Kizuna Re:mix』（Vol.01『流星1』37曲、Vol.02『流星2』33曲、Vol.03『流星3』42曲）およびVol.04『パーフェクトコレクション』新規楽曲・特典アレンジBGM（9曲）を収録した全4巻・**計121曲**。
+  * **配信・購入先**: [各種音楽配信サイト・Steam 配信一覧](https://capcom.lnk.to/megaman_sf_ost)
 
 ---
 
@@ -92,7 +106,7 @@ weight: 10
 
 - **イーカプコン 限定セット「ダブルヒロインセット」**
   - ゲーム本編 + アクリルスタンドセット
-  - [イーカプコン商品ページ](https://www.e-capcom.com/)
+  - [イーカプコン商品ページ](https://www.e-capcom.com/sp/megaman/starforce/)
 
 ### 一般取扱店舗
 - お宝創庫（店舗特典: 缶バッジ）
@@ -104,20 +118,21 @@ weight: 10
 
 ## ダウンロード版 購入ストア
 
-- [公式サイト - 購入ページ](https://www.capcom-games.com/megaman/starforce/ja-jp/)
-- [Nintendo eShop (Switch)](https://ec.nintendo.com/)
-- [PlayStation Store (PS5/PS4)](https://store.playstation.com/)
-- [Microsoft Store (Xbox)](https://www.xbox.com/)
-- [Steam ストアページ (PC)](https://store.steampowered.com/)
+- [公式サイト - 購入ページ](https://www.capcom-games.com/megaman/starforce/ja-jp/products/)
+- [Nintendo eShop (Switch)](https://store-jp.nintendo.com/item/software/D70010000104080)
+- [PlayStation Store (PS5/PS4)](https://store.playstation.com/ja-jp/concept/10016383)
+- [Microsoft Store (Xbox)](https://www.xbox.com/ja-JP/games/store/5rwb5pif44gu44ot44od44kv44oe44ozioodkeodvoodleocpocrodioocsodroocroctodpodsw/9N9T80VW8S7B/0010)
+- [Steam ストアページ (PC)](https://store.steampowered.com/app/3500390/_/)
+- [Capcom Town Store（Steamキー版）](https://store.captown.capcom.com/products/1236038-jp)
 
 ---
 
 ## 購入時の注意点
 
 - パッケージ版は PlayStation 5 / PlayStation 4 / Nintendo Switch のみ販売されています。
-- 各デジタルストアではゲーム単品（4,990円）とバンドル版『ロックマン サイバー ウェーブ パック』が選択可能です。
-- 無料DLC「エグゼBGM追加パック」は各ストアから別途ダウンロードする必要があります。
-- 早期購入特典の適用期間は終了済みです。
+- 各デジタルストアではゲーム単品（4,990円）とバンドル版『ロックマン サイバー ウェーブ パック』（7,990円）が選択可能です。
+- 無料DLC「ロックマンエグゼ BGM追加」（エグゼBGM追加パック）は各ストアから別途ダウンロードする必要があります。
+- 早期購入特典の無償適用期間は終了済みですが、2026年6月26日より有料DLC「待ち受けキャラクター[星河スバル・ウォーロック]パック」として別途購入可能です。
 
 ※最新の販売状況・価格は[公式サイト](https://www.capcom-games.com/megaman/starforce/ja-jp/)でご確認ください。
 
