@@ -1,0 +1,27 @@
+{{- $client := .Site.Params.adsense.client -}}
+{{- $slot := .slot -}}
+{{- $format := default "auto" .format -}}
+{{- $class := default "" .class -}}
+{{- $desktopOnly := default false .desktopOnly -}}
+{{- if and $client $slot }}
+<div class="ad-unit{{ with $class }} {{ . }}{{ end }}" aria-label="広告">
+  <div class="ad-unit__label">スポンサーリンク</div>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="{{ $client }}"
+       data-ad-slot="{{ $slot }}"
+       data-ad-format="{{ $format }}"
+       data-full-width-responsive="true"></ins>
+  {{- if $desktopOnly }}
+  <script>
+    if (window.matchMedia('(min-width: 56.01rem)').matches) {
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    }
+  </script>
+  {{- else }}
+  <script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+  {{- end }}
+</div>
+{{- end }}

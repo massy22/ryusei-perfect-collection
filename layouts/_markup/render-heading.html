@@ -1,0 +1,32 @@
+{{- $inArticleCount := or (.Page.Store.Get "inArticleAdCount") 0 -}}
+{{- if eq .Level 2 -}}
+  {{- $h2Count := add (or (.Page.Store.Get "h2Count") 0) 1 -}}
+  {{- .Page.Store.Set "h2Count" $h2Count -}}
+  {{- .Page.Store.Set "h3InSectionCount" 0 -}}
+  {{- if and .Page.IsHome (eq $h2Count 1) -}}
+    {{- with .Page.Site.Params.adsense.topSlot -}}
+      {{ partial "ad-unit.html" (dict "Site" $.Page.Site "slot" . "format" "horizontal" "class" "ad-unit--top") }}
+    {{- end -}}
+  {{- else if and (not .Page.IsHome) (lt $inArticleCount 2) (or (eq $h2Count 3) (eq $h2Count 6)) -}}
+    {{- .Page.Store.Set "inArticleAdCount" (add $inArticleCount 1) -}}
+    {{- with .Page.Site.Params.adsense.inArticleSlot -}}
+      {{ partial "ad-unit.html" (dict "Site" $.Page.Site "slot" . "format" "auto" "class" "ad-unit--in-article") }}
+    {{- end -}}
+  {{- end -}}
+{{- else if and (eq .Level 3) (not .Page.IsHome) (lt $inArticleCount 2) -}}
+  {{- $h2Count := or (.Page.Store.Get "h2Count") 0 -}}
+  {{- $h3Count := add (or (.Page.Store.Get "h3InSectionCount") 0) 1 -}}
+  {{- .Page.Store.Set "h3InSectionCount" $h3Count -}}
+  {{- if and (eq $h2Count 1) (or (eq $h3Count 6) (eq $h3Count 12)) -}}
+    {{- .Page.Store.Set "inArticleAdCount" (add $inArticleCount 1) -}}
+    {{- with .Page.Site.Params.adsense.inArticleSlot -}}
+      {{ partial "ad-unit.html" (dict "Site" $.Page.Site "slot" . "format" "auto" "class" "ad-unit--in-article") }}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<h{{ .Level }} id="{{ .Anchor }}" {{- with .Attributes.class -}} class="{{ . }}"{{- end -}}>
+  {{- .Text -}}
+  {{- if default true .Attributes.anchor -}}
+  <a class="anchor" href="#{{ .Anchor }}">#</a>
+  {{- end -}}
+</h{{ .Level }}>

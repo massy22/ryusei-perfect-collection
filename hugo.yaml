@@ -13,19 +13,10 @@ params:
   BookTheme: light
   BookMenuBundle: '/menu'
   BookSection: '*'
-
-menu:
-  main:
-    - name: News
-      url: /news/
-      weight: 10
-    - name: Product Info
-      url: /product/
-      weight: 20
-    - name: TIPS & Guides
-      url: /tips/
-      weight: 25
-    - name: System Specs
-      url: /system/
-      weight: 30
+  adsense:
+    client: 'ca-pub-3771001076408493'
+    topSlot: '7786075302'
+    inArticleSlot: '8786691008'
+    bottomSlot: '8786691008'
+    sidebarSlot: '1412238641'
 
