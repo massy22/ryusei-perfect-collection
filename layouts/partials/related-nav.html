@@ -1,0 +1,24 @@
+{{- if or .IsHome .IsPage }}
+{{- $current := .RelPermalink -}}
+{{- $items := slice
+  (dict "url" ("game-specs/" | relURL) "title" "収録内容・ゲーム仕様" "desc" "全7バージョンの特徴、DS版との違い、オンライン機能・アプデ履歴")
+  (dict "url" ("tips/" | relURL) "title" "公式X紹介 TIPS・便利機能" "desc" "オフライン救済仕様、アペンドカード手順、公式ひみつ・小ネタ")
+  (dict "url" ("purchase-guide/" | relURL) "title" "購入ガイド・DLC情報" "desc" "対応機種、バンドル版、無料/有料DLC、取扱ストア一覧")
+  (dict "url" ("news/" | relURL) "title" "公式発表・ニュース年表" "desc" "アップデート、セール、イベント、キャンペーンの全履歴")
+-}}
+{{- if not .IsHome }}
+<nav class="related-nav" aria-label="あわせて読みたい">
+  <h2 class="related-nav__heading">あわせて読みたいページ</h2>
+  <div class="related-nav__grid">
+    {{- range $items }}
+      {{- if ne .url $current }}
+      <a class="related-nav__card" href="{{ .url }}">
+        <span class="related-nav__title">{{ .title }}</span>
+        <span class="related-nav__desc">{{ .desc }}</span>
+      </a>
+      {{- end }}
+    {{- end }}
+  </div>
+</nav>
+{{- end }}
+{{- end }}

@@ -1,0 +1,15 @@
+{{- if and (or .IsHome .IsPage) (ne (path.Base .RelPermalink) "purchase-guide") }}
+<section class="purchase-cta" aria-label="購入リンク">
+  <div class="purchase-cta__header">
+    <span class="purchase-cta__badge">好評発売中</span>
+    <h2 class="purchase-cta__title">『流星のロックマン パーフェクトコレクション』を購入・チェック</h2>
+  </div>
+  <p class="purchase-cta__desc">全3作品・7バージョン収録（希望小売価格：4,990円・税込）。エグゼ同梱のバンドル版やDLC情報は購入ガイドにまとめています。</p>
+  <div class="purchase-cta__actions">
+    <a class="purchase-cta__btn purchase-cta__btn--primary" href="https://www.amazon.co.jp/dp/B0G8HYS8SS?tag=c0af-22" target="_blank" rel="noopener sponsored">Amazonで見る（Switch版）</a>
+    <a class="purchase-cta__btn purchase-cta__btn--secondary" href="https://www.amazon.co.jp/s?k=%E6%B5%81%E6%98%9F%E3%81%AE%E3%83%AD%E3%83%83%E3%82%AF%E3%83%9E%E3%83%B3+%E3%83%91%E3%83%BC%E3%83%95%E3%82%A7%E3%82%AF%E3%83%88%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3+PS5&tag=c0af-22" target="_blank" rel="noopener sponsored">Amazon（PS5版）</a>
+    <a class="purchase-cta__btn purchase-cta__btn--secondary" href="https://www.amazon.co.jp/s?k=%E6%B5%81%E6%98%9F%E3%81%AE%E3%83%AD%E3%83%83%E3%82%AF%E3%83%9E%E3%83%B3+%E3%83%91%E3%83%BC%E3%83%95%E3%82%A7%E3%82%AF%E3%83%88%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3+PS4&tag=c0af-22" target="_blank" rel="noopener sponsored">Amazon（PS4版）</a>
+    <a class="purchase-cta__btn purchase-cta__btn--guide" href="{{ "purchase-guide/" | relURL }}">DL版・バンドル・DLC詳細を見る →</a>
+  </div>
+</section>
+{{- end }}
