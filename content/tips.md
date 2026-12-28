@@ -1,5 +1,6 @@
 ---
 title: "公式X紹介 TIPS・便利機能・ひみつまとめ"
+description: "公式X（@ROCKMAN_UNITY）やWebマニュアルで紹介された『流星のロックマン パーフェクトコレクション』のオフライン解放条件、ブライZZ・隠しボス、アペンドカード・SSサーバー手順、操作設定TIPSまとめ。"
 date: 2026-10-18T00:00:00+09:00
 categories:
   - tips

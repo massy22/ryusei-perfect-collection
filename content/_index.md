@@ -1,5 +1,6 @@
 ---
 title: "ホーム"
+description: "『流星のロックマン パーフェクトコレクション』（Switch / PS5 / PS4 / Xbox / Steam）の収録内容、DS版との違い、無料・有料DLC、アップデート、公式TIPS、購入ガイドをまとめたファンサイト。"
 date: 2026-10-18T00:00:00+09:00
 type: docs
 weight: 1
