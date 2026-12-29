@@ -321,3 +321,22 @@ ins.adsbygoogle[data-ad-status="unfilled"],
         width: 100%;
     }
 }
+/* パンくずリスト */
+.book-breadcrumbs {
+  margin-bottom: 0.75rem;
+  color: #57606a;
+}
+
+.book-breadcrumbs a {
+  color: #4b5563;
+  text-decoration: none;
+}
+
+.book-breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.book-breadcrumbs [aria-current="page"] {
+  color: #1f2937;
+  font-weight: 600;
+}

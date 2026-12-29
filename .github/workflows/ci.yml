@@ -1,0 +1,76 @@
+name: CI Build Check
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build_and_verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.160.0'
+          extended: true
+
+      - name: Build
+        run: hugo --minify --printPathWarnings
+
+      - name: Verify SEO outputs (JSON-LD, OGP, sitemap, breadcrumbs)
+        run: |
+          python3 - <<'PY'
+          import glob, json, re, sys
+
+          html_files = sorted(glob.glob('public/**/*.html', recursive=True))
+          assert len(html_files) > 0, "No HTML files generated"
+
+          jsonld_count = 0
+          og_image_count = 0
+          twitter_card_count = 0
+          breadcrumbs_count = 0
+          errors = []
+
+          for path in html_files:
+              if path.endswith('404.html'):
+                  continue
+              with open(path, 'r', encoding='utf-8') as f:
+                  html = f.read()
+              scripts = re.findall(r'<script[^>]*type=["\']?application/ld\+json["\']?[^>]*>(.*?)</script>', html, re.S)
+              for s in scripts:
+                  try:
+                      data = json.loads(s)
+                      assert '@context' in data and '@type' in data, f"Invalid schema in {path}"
+                      jsonld_count += 1
+                  except Exception as e:
+                      errors.append(f"JSON-LD parse error in {path}: {e} | Raw: {s[:200]}")
+              if 'og:image' in html:
+                  og_image_count += 1
+              if 'twitter:card' in html:
+                  twitter_card_count += 1
+              if 'book-breadcrumbs' in html:
+                  breadcrumbs_count += 1
+              if 'ホーム | 流星のロックマン パーフェクトコレクション' in html:
+                  errors.append(f"Unwanted 'ホーム |' title in {path}")
+
+          assert jsonld_count > 0, "No JSON-LD blocks found"
+          assert og_image_count > 0, "No og:image tags found"
+          assert twitter_card_count > 0, "No twitter:card tags found"
+          assert breadcrumbs_count > 0, "No breadcrumbs rendered"
+
+          with open('public/sitemap.xml', 'r', encoding='utf-8') as f:
+              sm = f.read()
+          assert '<urlset' in sm, "Invalid sitemap.xml"
+          assert '/categories/' not in sm, "Taxonomy URLs still present in sitemap.xml"
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+
+          print(f"Verified {len(html_files)} HTML files: jsonld={jsonld_count}, og_image={og_image_count}, twitter_card={twitter_card_count}, breadcrumbs={breadcrumbs_count}")
+          PY

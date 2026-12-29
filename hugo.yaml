@@ -4,20 +4,25 @@ defaultContentLanguage: 'ja'
 hasCJKLanguage: true
 title: '流星のロックマン パーフェクトコレクションまとめサイト'
 theme: 'hugo-book'
+enableGitInfo: true
+disableKinds:
+  - taxonomy
+  - term
 
 pagination:
   pagerSize: 50
 
-taxonomies:
-  category: categories
-
 params:
   BookTheme: light
   BookSection: '*'
+  BookBreadcrumbs: true
+  BookComments: false
+  BookServiceWorker: false
+  images:
+    - og-image.png
   adsense:
     client: 'ca-pub-3771001076408493'
     topSlot: '7786075302'
     inArticleSlot: '8786691008'
     bottomSlot: '8786691008'
     sidebarSlot: '1412238641'
-

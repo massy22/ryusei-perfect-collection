@@ -1,1 +1,12 @@
-ErrorDocument 404 /404.html
+ErrorDocument 404 /ryusei-perfect-collection/404.html
+
+RewriteEngine On
+RewriteBase /ryusei-perfect-collection/
+
+# 旧タクソノミーページの重複インデックスを正規記事へ301リダイレクト
+RewriteRule ^categories/tips/?$ tips/ [R=301,L]
+RewriteRule ^categories/guide/?$ tips/ [R=301,L]
+RewriteRule ^categories/system/?$ game-specs/ [R=301,L]
+RewriteRule ^categories/news/?$ news/ [R=301,L]
+RewriteRule ^categories/product/?$ purchase-guide/ [R=301,L]
+RewriteRule ^categories/?$ /ryusei-perfect-collection/ [R=301,L]

@@ -1,0 +1,75 @@
+{{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
+{{- $homeName := .Site.Title -}}
+{{- if and .Site.Home .Site.Home.Title (ne .Site.Home.Title "ホーム") -}}
+  {{- $homeName = .Site.Home.Title -}}
+{{- end -}}
+{{- $desc := or .Description .Summary .Site.Home.Description | plainify | htmlUnescape | strings.TrimSpace | truncate 200 -}}
+{{- $image := "" -}}
+{{- with .Params.images -}}
+  {{- $image = index . 0 | absURL -}}
+{{- else -}}
+  {{- with .Site.Params.images -}}
+    {{- $image = index . 0 | absURL -}}
+  {{- end -}}
+{{- end -}}
+{{- $publisher := dict
+  "@type" "Organization"
+  "name" "CHIPCOM"
+  "url" "https://chipcom.org/"
+  "logo" (dict "@type" "ImageObject" "url" ("favicon.png" | absURL))
+-}}
+{{- if .IsHome -}}
+  {{- $website := dict
+    "@context" "https://schema.org"
+    "@type" "WebSite"
+    "name" $homeName
+    "alternateName" "CHIPCOM"
+    "url" .Permalink
+    "description" $desc
+    "inLanguage" "ja"
+    "publisher" $publisher
+  -}}
+<script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+{{- else if .Content -}}
+  {{- $headline := or .Params.seoTitle (partial "docs/title" .) | plainify | htmlUnescape | strings.TrimSpace -}}
+  {{- $article := dict
+    "@context" "https://schema.org"
+    "@type" "Article"
+    "headline" $headline
+    "description" $desc
+    "url" .Permalink
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    "inLanguage" "ja"
+    "author" (dict "@type" "Organization" "name" "CHIPCOM" "url" "https://chipcom.org/")
+    "publisher" $publisher
+  -}}
+  {{- with $image -}}
+    {{- $article = merge $article (dict "image" (slice .)) -}}
+  {{- end -}}
+  {{- if not .PublishDate.IsZero -}}
+    {{- $article = merge $article (dict "datePublished" (.PublishDate.Format $iso8601)) -}}
+  {{- else if not .Date.IsZero -}}
+    {{- $article = merge $article (dict "datePublished" (.Date.Format $iso8601)) -}}
+  {{- end -}}
+  {{- if not .Lastmod.IsZero -}}
+    {{- $article = merge $article (dict "dateModified" (.Lastmod.Format $iso8601)) -}}
+  {{- else if not .Date.IsZero -}}
+    {{- $article = merge $article (dict "dateModified" (.Date.Format $iso8601)) -}}
+  {{- end -}}
+<script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" $homeName "item" .Site.Home.Permalink) -}}
+  {{- $pos := 2 -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- if and (not .IsHome) .Content -}}
+      {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" (partial "docs/title" .) "item" .Permalink) -}}
+      {{- $pos = add $pos 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" (partial "docs/title" .) "item" .Permalink) -}}
+  {{- $breadcrumbList := dict
+    "@context" "https://schema.org"
+    "@type" "BreadcrumbList"
+    "itemListElement" $crumbs
+  -}}
+<script type="application/ld+json">{{ $breadcrumbList | jsonify | safeJS }}</script>
+{{- end -}}

@@ -2,7 +2,4 @@
   <header class="book-page-title-header">
     <h1 class="book-page-title">{{ .Title }}</h1>
   </header>
-  {{- with .Site.Params.adsense.topSlot -}}
-    {{ partial "ad-unit.html" (dict "Site" $.Site "slot" . "format" "horizontal" "class" "ad-unit--top") }}
-  {{- end -}}
 {{- end -}}

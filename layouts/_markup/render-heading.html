@@ -7,7 +7,11 @@
     {{- with .Page.Site.Params.adsense.topSlot -}}
       {{ partial "ad-unit.html" (dict "Site" $.Page.Site "slot" . "format" "horizontal" "class" "ad-unit--top") }}
     {{- end -}}
-  {{- else if and (not .Page.IsHome) (lt $inArticleCount 2) (or (eq $h2Count 3) (eq $h2Count 6)) -}}
+  {{- else if and (not .Page.IsHome) (eq $h2Count 2) -}}
+    {{- with .Page.Site.Params.adsense.topSlot -}}
+      {{ partial "ad-unit.html" (dict "Site" $.Page.Site "slot" . "format" "horizontal" "class" "ad-unit--top") }}
+    {{- end -}}
+  {{- else if and (not .Page.IsHome) (lt $inArticleCount 2) (or (eq $h2Count 4) (eq $h2Count 7)) -}}
     {{- .Page.Store.Set "inArticleAdCount" (add $inArticleCount 1) -}}
     {{- with .Page.Site.Params.adsense.inArticleSlot -}}
       {{ partial "ad-unit.html" (dict "Site" $.Page.Site "slot" . "format" "auto" "class" "ad-unit--in-article") }}
