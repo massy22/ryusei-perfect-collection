@@ -8,6 +8,7 @@ enableGitInfo: true
 disableKinds:
   - taxonomy
   - term
+  - RSS
 
 pagination:
   pagerSize: 50
