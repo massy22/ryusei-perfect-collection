@@ -22,13 +22,16 @@ jobs:
       - name: Build
         run: hugo --minify --printPathWarnings
 
-      - name: Verify SEO outputs (JSON-LD, OGP, sitemap, breadcrumbs)
+      - name: Verify SEO outputs (JSON-LD, OGP, sitemap, breadcrumbs, RSS, H1)
         run: |
           python3 - <<'PY'
           import glob, json, re, sys
 
           html_files = sorted(glob.glob('public/**/*.html', recursive=True))
           assert len(html_files) > 0, "No HTML files generated"
+
+          rss_files = glob.glob('public/**/index.xml', recursive=True)
+          assert len(rss_files) == 0, f"Unexpected RSS files generated: {rss_files[:5]}"
 
           jsonld_count = 0
           og_image_count = 0
@@ -37,7 +40,7 @@ jobs:
           errors = []
 
           for path in html_files:
-              if path.endswith('404.html'):
+              if path.endswith('404.html') or path == 'public/docs/index.html':
                   continue
               with open(path, 'r', encoding='utf-8') as f:
                   html = f.read()
@@ -57,6 +60,9 @@ jobs:
                   breadcrumbs_count += 1
               if 'ホーム | 流星のロックマン パーフェクトコレクション' in html:
                   errors.append(f"Unwanted 'ホーム |' title in {path}")
+              h1_tags = re.findall(r'<h1\b[^>]*>', html, re.I)
+              if len(h1_tags) > 1:
+                  errors.append(f"Multiple H1 tags ({len(h1_tags)}) in {path}")
 
           assert jsonld_count > 0, "No JSON-LD blocks found"
           assert og_image_count > 0, "No og:image tags found"
@@ -67,6 +73,7 @@ jobs:
               sm = f.read()
           assert '<urlset' in sm, "Invalid sitemap.xml"
           assert '/categories/' not in sm, "Taxonomy URLs still present in sitemap.xml"
+          assert not re.search(r'<loc>https://chipcom\.org/ryusei[23]?/docs/</loc>', sm), "Empty /docs/ URL still in sitemap.xml"
 
           if errors:
               print("\n".join(errors))
