@@ -1,0 +1,25 @@
+{{- if and (not .IsHome) .Content -}}
+{{- $crumbs := slice .Site.Home -}}
+{{- range .Ancestors.Reverse -}}
+  {{- if and (not .IsHome) .Content -}}
+    {{- $crumbs = $crumbs | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $crumbs = $crumbs | append . -}}
+<nav class="book-breadcrumbs" aria-label="パンくずリスト">
+  <ul class="flex flex-wrap">
+    {{- range $index, $page := $crumbs -}}
+    <li class="flex align-center">
+      {{- if $index -}}
+      <svg class="book-icon" aria-hidden="true">{{ partial "docs/icon" "chevron-right" }}</svg>
+      {{- end -}}
+      {{- if eq $page $ -}}
+      <span aria-current="page">{{ partial "docs/title" $page }}</span>
+      {{- else -}}
+      <a href="{{ $page.RelPermalink }}">{{ if $page.IsHome }}ホーム{{ else }}{{ partial "docs/title" $page }}{{ end }}</a>
+      {{- end -}}
+    </li>
+    {{- end -}}
+  </ul>
+</nav>
+{{- end -}}

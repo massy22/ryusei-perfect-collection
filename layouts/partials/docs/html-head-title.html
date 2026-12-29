@@ -1,0 +1,7 @@
+{{- if .Params.seoTitle -}}
+{{ .Params.seoTitle }}
+{{- else if .IsHome -}}
+{{ .Site.Title }} | CHIPCOM
+{{- else -}}
+{{ with partial "docs/title" . }}{{ . }} | {{ end }}{{ .Site.Title }} - CHIPCOM
+{{- end -}}
