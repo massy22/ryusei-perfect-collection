@@ -1,0 +1,21 @@
+{
+  "name": "chipcom-ryusei-perfect-collection",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "chipcom.org/ryusei-perfect-collection",
+      "zone_name": "chipcom.org"
+    },
+    {
+      "pattern": "chipcom.org/ryusei-perfect-collection/*",
+      "zone_name": "chipcom.org"
+    }
+  ],
+  "assets": {
+    "directory": "./public",
+    "base_path": "/ryusei-perfect-collection",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
