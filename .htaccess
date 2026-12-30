@@ -3,6 +3,16 @@ ErrorDocument 404 /ryusei-perfect-collection/404.html
 RewriteEngine On
 RewriteBase /ryusei-perfect-collection/
 
+# ----------------------------------------------------
+# URL正規化: www なし・HTTPS へ 301 リダイレクト（XREA 通常 HTTPS / プロキシ両対応）
+# ----------------------------------------------------
+RewriteCond %{HTTP_HOST} ^www\.chipcom\.org$ [NC]
+RewriteRule ^(.*)$ https://chipcom.org/ryusei-perfect-collection/$1 [R=301,L]
+
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://chipcom.org/ryusei-perfect-collection/$1 [R=301,L]
+
 # 旧タクソノミーページの重複インデックスを正規記事へ301リダイレクト
 RewriteRule ^categories/tips/?$ tips/ [R=301,L]
 RewriteRule ^categories/guide/?$ tips/ [R=301,L]
@@ -10,3 +20,7 @@ RewriteRule ^categories/system/?$ game-specs/ [R=301,L]
 RewriteRule ^categories/news/?$ news/ [R=301,L]
 RewriteRule ^categories/product/?$ purchase-guide/ [R=301,L]
 RewriteRule ^categories/?$ /ryusei-perfect-collection/ [R=301,L]
+
+# index.html の正規化 (301)
+RewriteCond %{THE_REQUEST} \s/ryusei-perfect-collection/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ /ryusei-perfect-collection/ [R=301,L]
