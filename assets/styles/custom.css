@@ -662,6 +662,31 @@ ins.adsbygoogle[data-ad-status="unfilled"],
 }
 
 /* モバイル・タブレット調整 */
+@media screen and (max-width: 56rem) {
+  .book-header {
+    padding: 0.7rem 1rem;
+    background-color: var(--sf-surface);
+    border-bottom: 1px solid var(--sf-border);
+  }
+
+  .book-header .book-brand {
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .book-header .book-brand a {
+    justify-content: center;
+  }
+
+  .book-toc .book-toc-content {
+    background-color: var(--sf-surface);
+    border-bottom: 1px solid var(--sf-border);
+    padding: 0.9rem 1rem;
+  }
+}
+
 @media (max-width: 768px) {
   .related-nav__grid {
     grid-template-columns: 1fr;
@@ -681,6 +706,15 @@ ins.adsbygoogle[data-ad-status="unfilled"],
 
   .markdown h3 {
     font-size: 1.04rem;
+  }
+
+  .markdown table {
+    font-size: 0.85rem;
+  }
+
+  .markdown table tr th,
+  .markdown table tr td {
+    padding: 0.5rem 0.65rem;
   }
 
   .purchase-cta {
