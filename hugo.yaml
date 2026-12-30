@@ -10,6 +10,11 @@ disableKinds:
   - term
   - RSS
 
+markup:
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+
 pagination:
   pagerSize: 50
 

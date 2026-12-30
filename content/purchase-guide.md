@@ -18,8 +18,6 @@ weight: 10
 
 『流星のロックマン パーフェクトコレクション』の発売情報、販売店舗、特典、DLC、バンドル版の購入ガイドです。
 
----
-
 ## 1. 発売日・基本情報
 
 | 項目 | 詳細 |
@@ -27,7 +25,7 @@ weight: 10
 | **発売日** | 2026年3月27日（金）好評発売中 |
 | **Steam版** | 2026年3月26日（木）より配信中 |
 | **希望小売価格** | 4,990円（税込） ※パッケージ版・ダウンロード版共通価格 |
-| **発売状況** | 全機種 発売中 ✅ |
+| **発売状況** | 全機種 発売中 |
 
 ### 対応プラットフォーム
 
@@ -40,8 +38,6 @@ weight: 10
 - Xbox Series X|S
 - Xbox One
 - PC (Steam)
-
----
 
 ## 2. バンドル版『ロックマン サイバー ウェーブ パック』
 
@@ -56,8 +52,6 @@ weight: 10
   - [Nintendo eShop（マイニンテンドーストア）](https://store-jp.nintendo.com/item/software/D70070000036221)
   - [PlayStation Store (PS5/PS4)](https://store.playstation.com/ja-jp/product/JP0102-PPSA32239_00-MMBNLCMMSFLCBUND)
   - [Steam ストアページ](https://store.steampowered.com/sub/1610889/)
-
----
 
 ## 3. DLC（ダウンロードコンテンツ）＆サウンドトラック
 
@@ -89,8 +83,6 @@ weight: 10
   * **収録内容**: 本作のリアレンジ楽曲『Kizuna Re:mix』（Vol.01『流星1』37曲、Vol.02『流星2』33曲、Vol.03『流星3』42曲）およびVol.04『パーフェクトコレクション』新規楽曲・特典アレンジBGM（9曲）を収録した全4巻・**計121曲**。
   * **配信・購入先**: [各種音楽配信サイト・Steam 配信一覧](https://capcom.lnk.to/megaman_sf_ost)
 
----
-
 ## パッケージ版 購入・取扱店舗
 
 ### Amazon.co.jp（限定特典付きあり）
@@ -115,8 +107,6 @@ weight: 10
 - BOOKOFF（店舗特典: PETカード）
 - 楽天ブックス / ゲオ / ヨドバシカメラ / ビックカメラ / その他 各種ゲーム取扱店
 
----
-
 ## ダウンロード版 購入ストア
 
 - [公式サイト - 購入ページ](https://www.capcom-games.com/megaman/starforce/ja-jp/products/)
@@ -125,8 +115,6 @@ weight: 10
 - [Microsoft Store (Xbox)](https://www.xbox.com/ja-JP/games/store/5rwb5pif44gu44ot44od44kv44oe44ozioodkeodvoodleocpocrodioocsodroocroctodpodsw/9N9T80VW8S7B/0010)
 - [Steam ストアページ (PC)](https://store.steampowered.com/app/3500390/_/)
 - [Capcom Town Store（Steamキー版）](https://store.captown.capcom.com/products/1236038-jp)
-
----
 
 ## 購入時の注意点
 
