@@ -448,11 +448,6 @@ body {
   vertical-align: top;
 }
 
-.markdown table tr th:first-child,
-.markdown table tr td:first-child {
-  min-width: 6.5rem;
-}
-
 .markdown table:has(> thead > tr > th:nth-child(2):last-child) tr th:first-child,
 .markdown table:has(> thead > tr > th:nth-child(2):last-child) tr td:first-child {
   min-width: 11.5rem;
@@ -723,22 +718,23 @@ ins.adsbygoogle[data-ad-status="unfilled"],
   }
 
   .markdown table {
-    font-size: 0.86rem;
+    font-size: 0.84rem;
   }
 
   .markdown table tr th,
   .markdown table tr td {
-    padding: 0.5rem 0.65rem;
+    padding: 0.48rem 0.55rem;
   }
 
-  /* 3列以上のテーブル：列が1〜2文字幅に潰れないように最小幅を確保して横スクロール */
-  .markdown table:has(> thead > tr > th:nth-child(3)) tr th:first-child,
-  .markdown table:has(> thead > tr > th:nth-child(3)) tr td:first-child {
-    min-width: 5.5rem;
+  /* 4列以上のデータ一覧表（カード一覧など）：狭い列（番号・属性など）を広げず1画面に収めやすくする */
+  .markdown table:has(> thead > tr > th:nth-child(4)) {
+    font-size: 0.79rem;
+    line-height: 1.45;
   }
 
-  .markdown table:has(> thead > tr > th:nth-child(3)) tr td {
-    min-width: 5.5rem;
+  .markdown table:has(> thead > tr > th:nth-child(4)) tr th,
+  .markdown table:has(> thead > tr > th:nth-child(4)) tr td {
+    padding: 0.42rem 0.4rem;
   }
 
   /* 2列テーブル：スマホ幅では縦積み（見出し＋説明）にして1文字改行を防ぐ */
