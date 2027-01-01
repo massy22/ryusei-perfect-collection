@@ -1,6 +1,8 @@
 {{- if or .IsHome .IsPage }}
 {{- $current := .RelPermalink -}}
 {{- $items := slice
+  (dict "url" ("version-guide/" | relURL) "title" "どれから遊ぶ？7バージョン比較" "desc" "全3作・7バージョンの違い・選び方とおすすめプレイ順")
+  (dict "url" ("postgame-checklist/" | relURL) "title" "クリア後やり込みチェックリスト" "desc" "1・2・3横断の全称号・オフライン救済・アペンドカード手順")
   (dict "url" ("game-specs/" | relURL) "title" "収録内容・ゲーム仕様" "desc" "全7バージョンの特徴、DS版との違い、オンライン機能・アプデ履歴")
   (dict "url" ("tips/" | relURL) "title" "公式X紹介 TIPS・便利機能" "desc" "オフライン救済仕様、アペンドカード手順、公式ひみつ・小ネタ")
   (dict "url" ("purchase-guide/" | relURL) "title" "購入ガイド・DLC情報" "desc" "対応機種、バンドル版、無料/有料DLC、取扱ストア一覧")
