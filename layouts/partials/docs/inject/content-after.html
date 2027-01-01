@@ -11,3 +11,7 @@
 {{- with .Site.Params.adsense.bottomSlot -}}
   {{ partial "ad-unit.html" (dict "Site" $.Site "slot" . "format" "auto" "class" "ad-unit--bottom") }}
 {{- end -}}
+
+{{- with .Params.tableTools -}}
+<script defer src="{{ "js/table-tools.js" | relURL }}" data-mode="{{ . }}" data-page-key="{{ $.RelPermalink }}"></script>
+{{- end -}}
