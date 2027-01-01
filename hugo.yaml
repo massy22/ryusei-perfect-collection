@@ -32,3 +32,16 @@ params:
     inArticleSlot: '8786691008'
     bottomSlot: '8786691008'
     sidebarSlot: '1412238641'
+  videoGame:
+    name: '流星のロックマン パーフェクトコレクション'
+    alternateName: 'Mega Man Star Force Legacy Collection'
+    genre: 'アクションRPG'
+    publisher: '株式会社カプコン'
+    datePublished: '2026-03-27'
+    gamePlatform:
+      - 'Nintendo Switch'
+      - 'PlayStation 5'
+      - 'PlayStation 4'
+      - 'Xbox Series X/S'
+      - 'Xbox One'
+      - 'PC'

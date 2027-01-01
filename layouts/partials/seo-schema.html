@@ -1,3 +1,4 @@
+{{- if not .Params.noindex -}}
 {{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
 {{- $homeName := .Site.Title -}}
 {{- if and .Site.Home .Site.Home.Title (ne .Site.Home.Title "ホーム") -}}
@@ -18,6 +19,30 @@
   "url" "https://chipcom.org/"
   "logo" (dict "@type" "ImageObject" "url" ("favicon.png" | absURL))
 -}}
+{{- $parentSite := dict
+  "@type" "WebSite"
+  "name" "CHIPCOM"
+  "url" "https://chipcom.org/"
+-}}
+{{- $videoGame := dict -}}
+{{- with .Site.Params.videogame -}}
+  {{- $videoGame = dict
+    "@type" "VideoGame"
+    "name" .name
+    "genre" (or .genre "アクションRPG")
+    "publisher" (dict "@type" "Organization" "name" (or .publisher "株式会社カプコン"))
+  -}}
+  {{- with .alternatename -}}
+    {{- $videoGame = merge $videoGame (dict "alternateName" .) -}}
+  {{- end -}}
+  {{- with .gameplatform -}}
+    {{- $videoGame = merge $videoGame (dict "gamePlatform" .) -}}
+  {{- end -}}
+  {{- with .datepublished -}}
+    {{- $videoGame = merge $videoGame (dict "datePublished" .) -}}
+  {{- end -}}
+{{- end -}}
+
 {{- if .IsHome -}}
   {{- $website := dict
     "@context" "https://schema.org"
@@ -28,8 +53,30 @@
     "description" $desc
     "inLanguage" "ja"
     "publisher" $publisher
+    "isPartOf" $parentSite
   -}}
+  {{- if gt (len $videoGame) 0 -}}
+    {{- $website = merge $website (dict "about" $videoGame) -}}
+  {{- end -}}
 <script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+  {{- $homeItems := slice -}}
+  {{- $hpos := 1 -}}
+  {{- range .RegularPages.ByWeight -}}
+    {{- if and .Content (not .Params.noindex) -}}
+      {{- $homeItems = $homeItems | append (dict "@type" "ListItem" "position" $hpos "name" (partial "docs/title" .) "url" .Permalink) -}}
+      {{- $hpos = add $hpos 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if gt (len $homeItems) 0 -}}
+    {{- $homeItemList := dict
+      "@context" "https://schema.org"
+      "@type" "ItemList"
+      "name" $homeName
+      "numberOfItems" (len $homeItems)
+      "itemListElement" $homeItems
+    -}}
+<script type="application/ld+json">{{ $homeItemList | jsonify | safeJS }}</script>
+  {{- end -}}
 {{- else if .Content -}}
   {{- $headline := or .Params.seoTitle (partial "docs/title" .) | plainify | htmlUnescape | strings.TrimSpace -}}
   {{- $article := dict
@@ -42,7 +89,11 @@
     "inLanguage" "ja"
     "author" (dict "@type" "Organization" "name" "CHIPCOM" "url" "https://chipcom.org/")
     "publisher" $publisher
+    "isPartOf" (dict "@type" "WebSite" "name" $homeName "url" .Site.Home.Permalink)
   -}}
+  {{- if gt (len $videoGame) 0 -}}
+    {{- $article = merge $article (dict "about" $videoGame) -}}
+  {{- end -}}
   {{- with $image -}}
     {{- $article = merge $article (dict "image" (slice .)) -}}
   {{- end -}}
@@ -60,7 +111,7 @@
   {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" $homeName "item" .Site.Home.Permalink) -}}
   {{- $pos := 2 -}}
   {{- range .Ancestors.Reverse -}}
-    {{- if and (not .IsHome) .Content -}}
+    {{- if and (not .IsHome) .Content (not .Params.noindex) -}}
       {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" (partial "docs/title" .) "item" .Permalink) -}}
       {{- $pos = add $pos 1 -}}
     {{- end -}}
@@ -72,4 +123,48 @@
     "itemListElement" $crumbs
   -}}
 <script type="application/ld+json">{{ $breadcrumbList | jsonify | safeJS }}</script>
+  {{- with .Params.faq -}}
+    {{- $faqEntities := slice -}}
+    {{- range . -}}
+      {{- if and .q .a -}}
+        {{- $faqEntities = $faqEntities | append (dict
+          "@type" "Question"
+          "name" (.q | strings.TrimSpace)
+          "acceptedAnswer" (dict
+            "@type" "Answer"
+            "text" (.a | strings.TrimSpace)
+          )
+        ) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if gt (len $faqEntities) 0 -}}
+      {{- $faqPage := dict
+        "@context" "https://schema.org"
+        "@type" "FAQPage"
+        "mainEntity" $faqEntities
+      -}}
+<script type="application/ld+json">{{ $faqPage | jsonify | safeJS }}</script>
+    {{- end -}}
+  {{- end -}}
+  {{- if .IsSection -}}
+    {{- $childItems := slice -}}
+    {{- $cpos := 1 -}}
+    {{- range .Pages.ByWeight -}}
+      {{- if and .Content (not .Params.noindex) -}}
+        {{- $childItems = $childItems | append (dict "@type" "ListItem" "position" $cpos "name" (partial "docs/title" .) "url" .Permalink) -}}
+        {{- $cpos = add $cpos 1 -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if gt (len $childItems) 0 -}}
+      {{- $itemList := dict
+        "@context" "https://schema.org"
+        "@type" "ItemList"
+        "name" (partial "docs/title" .)
+        "numberOfItems" (len $childItems)
+        "itemListElement" $childItems
+      -}}
+<script type="application/ld+json">{{ $itemList | jsonify | safeJS }}</script>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- end -}}
