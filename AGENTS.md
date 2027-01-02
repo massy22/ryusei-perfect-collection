@@ -31,3 +31,9 @@ hugo --minify --cleanDestinationDir --enableGitInfo=false
 - 目的の異なる変更や未使用 CSS を1つの PR に混ぜない（用途ごとに PR を分ける）。
 - `.DS_Store` や `.idea/` をコミットしない（`git add .` を使わず対象ファイルを明示してステージする）。
 - マージはユーザー承認後に `--merge --delete-branch` で行う。
+
+## 6. 本番運用・クローラー設定の注意点（Cloudflare / Search Console）
+- **Cloudflare の Bot / AI Crawl Control で `bot_management.ai_training` を `"block"` にしない**（`"disallow"` または `"disabled"` を維持する）。
+  - `"block"` にすると Cloudflare のマネージドルール（`Block AI training crawlers`）により、正規の Googlebot・Bingbot・Applebot・`/ads.txt`・全 `sitemap.xml` が HTTP 403 でブロックされる。
+  - `"disallow"`（`cf_robots_variant: "policy_only"`）を維持すれば、`robots.txt` での AI 学習拒否（`Content-Signal` / `Disallow`）を保ったまま検索クローラーの巡回を守れる。
+- **Google Search Console でサイトマップが取得エラーになった場合**は、ライブテストの結果だけでなく、サイトマップ詳細画面の HTTP ステータスと Cloudflare Security Events（Googlebot の ASN `15169` や `sitemap` 向け 403）を確認する。
